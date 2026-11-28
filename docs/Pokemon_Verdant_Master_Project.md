@@ -226,3 +226,26 @@ All 66 issue numbers and titles below were retrieved via the GitHub connector. O
 
 ### 15. Source and coverage notes
 Primary sources: project discussion summaries and retrieved earlier conversations (June–November 2026), portfolio and builder database context, GitHub issue search and individual issue records for the main fork. Repository links above provide the live source of truth. The issue index is complete for the 66 results retrieved, but the document is not an exhaustive export of all chats, full issue bodies, comments, milestones, labels, branches, commits, pull requests or repository files. No source-code/build inspection was performed. Proposed sequencing and section organization are editorial choices for a living development reference.
+
+### 16. pret tutorials and community references
+
+Review these against the current pokeemerald-expansion fork before implementation. Use existing expansion functionality wherever possible; only adapt missing, compatible and desired features. Treat these as research references, not commitments.
+
+| Reference | Review notes |
+|---|---|
+| [NPCs Give Pokémon Box RS Gift Eggs](https://github.com/pret/pokeemerald/wiki/NPCs-Give-Pokemon-Box-RS-Gift-Eggs) | Special gift Egg candidate; basic ScriptGiveEgg support exists. Check custom Egg moves, attributes and one-time rewards. |
+| [Bug-fix tutorials](https://github.com/pret/pokeemerald/wiki/Tutorials#bugs) | Audit relevant bugs, reproduce on the current fork and fix only outstanding issues. Add regression tests. |
+| [Add a debug menu](https://github.com/pret/pokeemerald/wiki/Add-a-debug-menu) | Existing debug menu confirmed in include/config/debug.h and src/debug.c. Use existing development settings; keep debug tools out of normal releases. |
+| [PokéCommunity post 10378278](https://www.pokecommunity.com/showpost.php?p=10378278) | Content and compatibility pending review. |
+| [Nature Mints & Colored Stats](https://github.com/pret/pokeemerald/wiki/Nature-Mints-&-Colored-Stats) | Mint handler and nature-color summary logic already present. Verify configuration and behavior under #2 and #3 instead of duplicating. |
+| [Per-Shop/Mart Item Prices](https://github.com/pret/pokeemerald/wiki/Per-Shop%5CMart-Item-Prices) | Review existing shop pricing support for Slateport and Lilycove (#40, #2); adapt only if needed. |
+| [New Birch's Briefcase With Fully Custom Starters](https://github.com/pret/pokeemerald/wiki/New-Birch's-Briefcase-With-Fully-Custom-Starters-by-Archie-and-Mudskip) | Optional UI reference; existing starter selection code supports three choices. Check customization gaps and preserve intended Hoenn starters/story paths. |
+| [PokéCommunity post 10269132](https://www.pokecommunity.com/showpost.php?p=10269132) | Content and compatibility pending review. |
+| [PokéCommunity post 10218092](https://www.pokecommunity.com/showpost.php?p=10218092&postcount=173) | Content and compatibility pending review. |
+| [Learn moves upon evolution](https://github.com/pret/pokeemerald/wiki/Learn-moves-upon-evolution) | Existing MonTryLearningNewMoveEvolution is called by evolution_scene.c. Verify species-specific behavior rather than porting a duplicate system. |
+| [Force Save](https://github.com/pret/pokeemerald/wiki/Force-Save) | Research existing save/script APIs and actual need; avoid unwanted forced saves and test error handling. |
+| [Full pret tutorial index](https://github.com/pret/pokeemerald/wiki/Tutorials) | Ongoing reference for compatible bug fixes and enhancements. |
+
+Initial targeted fork source inspection (November 28, 2026) confirmed debug, mint, nature-color, evolution-move and basic Egg-giving code. Code presence does not establish that a feature is enabled or fully tested. External tutorial instructions, PokéCommunity post contents and other compatibility gaps remain unaudited.
+
+For each candidate, record whether it is already supported, configuration/testing only, adaptation needed, incompatible or deferred. Check attribution and licensing before copying code. Test applicable changes on a separate development branch, including save/load and story regression. Link existing issues where relevant; create focused new issues only for genuine gaps.
